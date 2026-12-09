@@ -1,1 +1,0 @@
-# ryXAU-scalping
