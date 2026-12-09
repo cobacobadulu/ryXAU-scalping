@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b0e">
+<title>ryXAU scalping</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090b0e;--panel:#11151a;--panel2:#151a20;--line:#252c34;--text:#edf1f5;--muted:#85909d;--gold:#d9ad58;--gold2:#f0cf83;--green:#35d39a;--red:#ff6575;--blue:#78a9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#22251e 0%,var(--bg) 45%);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+.app{max-width:1440px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#f0cf83,#9c7132);display:grid;place-items:center;color:#101114;font-weight:900;font-family:"Space Grotesk";font-size:20px;box-shadow:0 0 30px #d9ad5822}.brand h1{font:700 22px "Space Grotesk";margin:0;letter-spacing:-.7px}.brand h1 span{color:var(--gold)}.brand p{margin:3px 0 0;color:var(--muted);font-size:11px;letter-spacing:1.5px}.live{border:1px solid #234b3e;background:#10251e;color:var(--green);border-radius:30px;padding:9px 13px;font-size:11px;font-weight:700;letter-spacing:.7px}.live i{display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;margin-right:7px;box-shadow:0 0 10px var(--green)}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:18px}.card{background:linear-gradient(160deg,#141920,#0f1318);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 15px 50px #0002}.market-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.instrument{display:flex;align-items:center;gap:12px}.coin{width:42px;height:42px;border-radius:50%;background:#2b2416;border:1px solid #554323;color:var(--gold2);display:grid;place-items:center;font-weight:800}.instrument h2{margin:0;font:700 18px "Space Grotesk"}.instrument small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.price{font:700 27px "Space Grotesk";text-align:right}.change{color:var(--green);font-size:12px;text-align:right;margin-top:4px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px}.tf{background:#171d24;color:#aab4bf;border:1px solid #28313b;border-radius:9px;padding:9px 13px;font-size:12px;cursor:pointer}.tf.active{background:#332a1b;border-color:#8f6d37;color:var(--gold2)}.chart{height:370px;border-radius:12px;overflow:hidden;border:1px solid #222a32;background:#0c1015}.chart iframe{width:100%;height:100%;border:0}.chart-note{font-size:10px;color:var(--muted);margin-top:10px}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.section-title h3{font:600 14px "Space Grotesk";margin:0}.section-title span{color:var(--muted);font-size:10px;letter-spacing:1px}.analyze{width:100%;border:0;border-radius:12px;padding:15px;background:linear-gradient(110deg,#c49a4c,#f0cf83);color:#17130b;font-weight:800;font-size:13px;letter-spacing:.5px;cursor:pointer;box-shadow:0 8px 25px #d9ad5820}.analyze:active{transform:scale(.99)}.signal{margin-top:17px;border:1px solid var(--line);background:#0d1116;border-radius:14px;padding:18px}.signal-top{display:flex;align-items:center;justify-content:space-between}.wait{color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:1px}.badge{border:1px solid #554323;background:#2b2416;color:var(--gold2);padding:6px 9px;border-radius:7px;font-size:10px}.signal h2{font:700 25px "Space Grotesk";margin:17px 0 4px}.signal p{color:var(--muted);font-size:12px;line-height:1.6;margin:0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.metric{background:#171d24;border:1px solid #252d36;padding:12px;border-radius:10px}.metric label{display:block;font-size:10px;color:var(--muted);margin-bottom:8px}.metric strong{font:600 14px "Space Grotesk"}.metric .gold{color:var(--gold2)}.checks{margin-top:19px}.check{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #20262d;font-size:12px}.check:last-child{border:0}.check span{color:var(--muted)}.neutral{color:var(--gold2)}.risk{font-size:10px;line-height:1.65;color:#8c96a2;margin-top:15px;padding:12px;background:#171b20;border-radius:9px}.bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:18px}.status-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #20262d;font-size:12px}.status-row:last-child{border:0}.status-row span{color:var(--muted)}.foot{padding:24px 4px 8px;color:#59636e;font-size:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.api{display:flex;gap:8px;margin-top:12px}.api input{min-width:0;flex:1;background:#0b0f13;border:1px solid #28313b;border-radius:9px;padding:11px;color:var(--text);outline:none}.api button{background:#202832;border:1px solid #303a46;color:#d6dce3;border-radius:9px;padding:0 14px;cursor:pointer;font-size:11px}
+@media(max-width:900px){.app{padding:15px}.grid,.bottom{grid-template-columns:1fr}.chart{height:330px}.card{padding:16px}.price{font-size:23px}.top{margin-bottom:18px}}@media(max-width:420px){.brand h1{font-size:19px}.live{font-size:9px}.metrics{gap:6px}.metric{padding:9px}.metric strong{font-size:12px}.chart{height:290px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">ry</div><div><h1>ry<span>AI</span> ANALYZER</h1><p>XAUUSD · SCALPING INTELLIGENCE</p></div></div>
+ <div class="live"><i></i> ANALYZER READY</div>
+</header>
+<main class="grid">
+ <section class="card">
+  <div class="market-head"><div class="instrument"><div class="coin">Au</div><div><h2>Gold / US Dollar</h2><small>XAUUSD · Spot Gold</small></div></div><div><div class="price" id="price">— — —</div><div class="change" id="change">Live quote requires data feed</div></div></div>
+  <div class="controls" id="timeframes"><button class="tf" data-tf="1">M1</button><button class="tf active" data-tf="5">M5</button><button class="tf" data-tf="15">M15</button><button class="tf" data-tf="30">M30</button><button class="tf" data-tf="60">H1</button><button class="tf" data-tf="240">H4</button></div>
+  <div class="chart"><iframe title="TradingView XAUUSD chart" src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_chart&symbol=OANDA%3AXAUUSD&interval=5&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=f1f3f6&studies=%5B%5D&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en" allowtransparency="true" scrolling="no"></iframe></div>
+  <div class="chart-note">Chart oleh TradingView · pilih timeframe di atas untuk mengatur analisis.</div>
+ </section>
+ <section class="card">
+  <div class="section-title"><h3>AI MARKET DECISION</h3><span>SMART SCALPING</span></div>
+  <button class="analyze" id="analyze">✦ &nbsp; ANALYZE XAUUSD MARKET</button>
+  <div class="signal">
+   <div class="signal-top"><span class="wait" id="signalStatus">● WAITING FOR MARKET DATA</span><span class="badge" id="tfBadge">TIMEFRAME M5</span></div>
+   <h2 id="signalTitle">NO TRADE</h2><p id="signalText">Hubungkan data market terlebih dahulu. Analyzer tidak akan mengarang sinyal BUY atau SELL tanpa data harga yang valid.</p>
+   <div class="metrics"><div class="metric"><label>ENTRY ZONE</label><strong id="entry">—</strong></div><div class="metric"><label>STOP LOSS</label><strong class="gold" id="sl">30 pips min.</strong></div><div class="metric"><label>TAKE PROFIT</label><strong class="gold" id="tp">50–100 pips</strong></div></div>
+   <div class="checks"><div class="check"><span>Trend multi-timeframe</span><b class="neutral" id="trend">Belum dianalisis</b></div><div class="check"><span>Liquidity / structure</span><b class="neutral" id="structure">Belum dianalisis</b></div><div class="check"><span>Setup quality</span><b class="neutral" id="quality">—</b></div></div>
+  </div>
+  <div class="risk">Risk notice: Ini merupakan prototipe UI. Sinyal live dan engine analisis harus dihubungkan ke feed OHLC yang valid sebelum digunakan untuk trading nyata. Tidak ada analisis yang menjamin profit.</div>
+ </section>
+</main>
+<div class="bottom">
+ <section class="card"><div class="section-title"><h3>ANALYZER CONFIG</h3><span>SCALPING ONLY</span></div><div class="status-row"><span>Instrument</span><b>XAUUSD only</b></div><div class="status-row"><span>Minimum Stop Loss</span><b>30 pips</b></div><div class="status-row"><span>Take Profit target</span><b>50–100 pips</b></div><div class="status-row"><span>Analysis model</span><b>SMC · ICT · Price Action</b></div><div class="status-row"><span>Trade filter</span><b>Multi-timeframe confirmation</b></div></section>
+ <section class="card"><div class="section-title"><h3>MARKET DATA CONNECTION</h3><span>OPTIONAL SETUP</span></div><p style="color:var(--muted);font-size:12px;line-height:1.7">Untuk analisis otomatis, website perlu feed candle OHLC (open, high, low, close). API key gratis dari provider data dapat dimasukkan setelah provider dipilih. Jangan masukkan secret key berbayar ke website publik.</p><div class="api"><input id="apiKey" type="password" placeholder="API key (belum terhubung)"><button id="saveKey">Save locally</button></div><p id="keyMsg" style="font-size:10px;color:var(--muted);margin-top:8px">Key disimpan hanya di browser perangkat ini. Field ini belum mengaktifkan feed market.</p></section>
+</div>
+<footer class="foot"><span>ryAI · XAUUSD SCALPING ANALYZER</span><span>Market intelligence, not financial advice · Trade responsibly</span></footer>
+</div>
+<script>
+let selectedTF="5";
+document.querySelectorAll(".tf").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".tf").forEach(b=>b.classList.remove("active"));btn.classList.add("active");selectedTF=btn.dataset.tf;
+ document.getElementById("tfBadge").textContent="TIMEFRAME "+({1:"M1",5:"M5",15:"M15",30:"M30",60:"H1",240:"H4"}[selectedTF]);
+}));
+document.getElementById("analyze").addEventListener("click",()=>{
+ const status=document.getElementById("signalStatus"),title=document.getElementById("signalTitle"),txt=document.getElementById("signalText");
+ status.textContent="● DATA FEED NOT CONNECTED";title.textContent="WAIT · NO TRADE";
+ txt.textContent="Belum ada candle OHLC yang terhubung. Hubungkan provider market data dan engine analisis sebelum meminta keputusan BUY/SELL. Ini menjaga analyzer agar tidak menampilkan sinyal palsu.";
+ ["trend","structure","quality"].forEach(id=>document.getElementById(id).textContent="Menunggu data");
+});
+document.getElementById("saveKey").addEventListener("click",()=>{
+ const k=document.getElementById("apiKey").value;
+ if(!k){document.getElementById("keyMsg").textContent="Masukkan key terlebih dahulu.";return}
+ try{localStorage.setItem("ryai_data_key",k);document.getElementById("keyMsg").textContent="Tersimpan lokal di browser. API feed belum dikonfigurasi.";document.getElementById("apiKey").value=""}catch(e){document.getElementById("keyMsg").textContent="Browser tidak mengizinkan penyimpanan lokal."}
+});
+</script>
+</body>
+</html>
