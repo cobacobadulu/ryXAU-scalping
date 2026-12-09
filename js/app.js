@@ -93,9 +93,10 @@
       $("currentPrice").textContent=fmt(last.close);
       const delta=last.close-prev.close;
       $("priceChange").textContent=`${delta>=0?"+":""}${delta.toFixed(2)} (${((delta/prev.close)*100).toFixed(3)}%) dari candle sebelumnya`;
-      $("dataSource").textContent="YAHOO FINANCE · INDIKATIF";
+      $("dataSource").textContent=MarketData.getSource();
       $("lastUpdated").textContent="SCAN "+new Date().toLocaleTimeString("id-ID");
       badge("good","SCANNER ACTIVE");
+      $("lastUpdated").textContent="CANDLE CLOSED · "+new Date(last.time*1000).toLocaleTimeString("id-ID");
       const result=AIAnalysis.analyze(candles);renderIndicators(result);
       lastSeenCandle=last.time;
       checkExisting(result,last);
